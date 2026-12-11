@@ -176,4 +176,16 @@ Kim et al. ([Sci. Data, 2020](https://doi.org/10.1038/s41597-020-00723-8)).
 
 ## Двулучепреломление Δn
 
-Модель для предсказания Δn по структуре и пример использования описаны в [DELTA_N.md](DELTA_N.md).
+Модель предсказывает величину Δn по кристаллической структуре. На тестовой части NOEMD (1051 структура) MAE составляет 0,05563. Для константной модели, предсказывающей медиану обучающей выборки, MAE составляет 0,09092. Среди 138 материалов с Δn ≥ 0,2 MAE равна 0,22512; модель склонна занижать большие значения.
+
+Скачайте файл `noemd_dn_from_hse_v2.pth` из [релиза модели](https://github.com/RomaLiss/PET-MAD-Matbench-bandgap/releases/tag/dn-v2-20261126) и поместите его в папку `model/`.
+
+```python
+from ase.io import read
+from bandgap.inference import BandgapPredictor
+
+model = BandgapPredictor(checkpoint="model/noemd_dn_from_hse_v2.pth")
+structure = read("structure.cif")
+delta_n = model(structure)
+print(f"Δn = {delta_n:.4f}")
+```
